@@ -11,3 +11,4 @@ users_bp.route('/users/<int:user_id>', methods=['GET'])(user_controller.get_user
 users_bp.route('/users', methods=['POST'])(user_controller.create_user_controller)
 users_bp.route('/users/<int:user_id>', methods=['PUT'])(user_controller.update_user_controller)
 users_bp.route('/users/<int:user_id>', methods=['DELETE'])(user_controller.delete_user_controller)
+users_bp.route('/users/generate', methods=['POST'])(user_controller.generate_dummy_users_controller)

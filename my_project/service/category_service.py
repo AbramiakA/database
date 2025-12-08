@@ -24,3 +24,7 @@ def delete_category(category_id):
     """Видаляє категорію. Повертає True (успішно) або False."""
     rows_affected = category_dao.delete(category_id)
     return rows_affected > 0
+
+def create_category_via_procedure(name):
+    """Створює категорію через збережену процедуру."""
+    return category_dao.create_category_procedure(name)

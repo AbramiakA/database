@@ -1,6 +1,5 @@
 from flask import jsonify, request
 from my_project.service import category_service
-
 def get_all_categories_controller():
     """GET /categories"""
     categories = category_service.get_all_categories()
@@ -44,3 +43,16 @@ def delete_category_controller(category_id):
         return jsonify({"error": f"Category not found"}), 404
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+
+def create_category_proc_controller():
+    """POST /api/categories/procedure"""
+    data = request.get_json()
+    if not data or 'name' not in data:
+        return jsonify({"error": "Name is required"}), 400
+    
+    new_id = category_service.create_category_via_procedure(data['name'])
+    
+    if new_id:
+        return jsonify({"message": "Category created via Procedure", "id": new_id}), 201
+    return jsonify({"error": "Failed to create category"}), 500    

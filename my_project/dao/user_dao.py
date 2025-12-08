@@ -119,3 +119,20 @@ def delete_user(user_id):
         conn.close()
             
     return rows_affected
+
+
+def call_batch_insert_dummy():
+    """Викликає процедуру batch_insert_dummy_users."""
+    conn = get_db_connection()
+    if conn is None: return False
+    
+    try:
+        cursor = conn.cursor()
+        cursor.callproc('batch_insert_dummy_users')
+        conn.commit()
+        cursor.close()
+        conn.close()
+        return True
+    except Exception as e:
+        print(f"Error batch insert: {e}")
+        return False

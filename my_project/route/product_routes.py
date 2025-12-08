@@ -12,3 +12,4 @@ products_bp.route('/products', methods=['POST'])(product_controller.create_produ
 products_bp.route('/products/<int:product_id>', methods=['PUT'])(product_controller.update_product_controller)
 products_bp.route('/products/<int:product_id>', methods=['DELETE'])(product_controller.delete_product_controller)
 products_bp.route('/products/<int:product_id>/attributes', methods=['GET'])(product_controller.get_product_attributes_controller)
+products_bp.route('/products/cursor-task', methods=['POST'])(product_controller.run_cursor_controller)

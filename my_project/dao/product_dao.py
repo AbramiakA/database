@@ -194,3 +194,20 @@ def find_attributes_for_product(product_id):
     conn.close()
     
     return results
+
+
+def call_cursor_procedure():
+    """Викликає складну процедуру з курсором (cursor_random_copy)."""
+    conn = get_db_connection()
+    if conn is None: return False
+    
+    try:
+        cursor = conn.cursor()
+        cursor.callproc('cursor_random_copy') # Ця назва має бути в твоєму SQL файлі
+        conn.commit()
+        cursor.close()
+        conn.close()
+        return True
+    except Exception as e:
+        print(f"Error calling cursor procedure: {e}")
+        return False

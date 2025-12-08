@@ -1,5 +1,3 @@
-# --- my_project/controller/subcategory_controller.py ---
-
 from flask import jsonify, request
 from my_project.service import subcategory_service
 

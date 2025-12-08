@@ -1,5 +1,3 @@
-# --- my_project/controller/review_controller.py ---
-
 from flask import jsonify, request
 from my_project.service import review_service
 

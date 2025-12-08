@@ -11,3 +11,4 @@ categories_bp.route('/categories', methods=['POST'])(category_controller.create_
 categories_bp.route('/categories/<int:category_id>', methods=['GET'])(category_controller.get_category_by_id_controller)
 categories_bp.route('/categories/<int:category_id>', methods=['PUT'])(category_controller.update_category_controller)
 categories_bp.route('/categories/<int:category_id>', methods=['DELETE'])(category_controller.delete_category_controller)
+categories_bp.route('/categories/procedure', methods=['POST'])(category_controller.create_category_proc_controller)

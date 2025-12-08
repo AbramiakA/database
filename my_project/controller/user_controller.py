@@ -44,3 +44,14 @@ def delete_user_controller(user_id):
         return jsonify({"error": f"User not found"}), 404
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+    
+def generate_dummy_users_controller():
+    """POST /api/users/generate"""
+    try:
+        success = user_service.generate_dummy_users()
+        if success:
+            return jsonify({"message": "10 dummy users created via Stored Procedure"}), 201
+        return jsonify({"error": "Failed to generate users"}), 500
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500

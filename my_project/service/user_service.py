@@ -25,3 +25,7 @@ def delete_user(user_id):
     """Видаляє користувача. Повертає True (успішно) або False."""
     rows_affected = user_dao.delete_user(user_id)
     return rows_affected > 0
+
+def generate_dummy_users():
+    """Викликає DAO для генерації 10 юзерів."""
+    return user_dao.call_batch_insert_dummy()

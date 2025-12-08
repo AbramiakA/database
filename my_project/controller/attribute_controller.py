@@ -1,5 +1,3 @@
-# --- my_project/controller/attribute_controller.py ---
-
 from flask import jsonify, request
 from my_project.service import attribute_service
 

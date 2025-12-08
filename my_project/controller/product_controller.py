@@ -50,8 +50,14 @@ def get_product_attributes_controller(product_id):
     """GET /products/<id>/attributes"""
     try:
         attributes = product_service.get_product_attributes(product_id)
-        # Навіть якщо атрибутів немає, service поверне [],
-        # і jsonify([]) - це коректна JSON-відповідь.
         return jsonify(attributes), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+
+def run_cursor_controller():
+    """POST /api/products/cursor-task"""
+    success = product_service.run_cursor_task()
+    if success:
+        return jsonify({"message": "Cursor task executed. Check new tables in DB!"}), 200
+    return jsonify({"error": "Failed to execute cursor task"}), 500    
